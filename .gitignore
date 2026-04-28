@@ -1,0 +1,35 @@
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+.env.local
+
+# Uploads and Database
+backend/public/uploads/
+uploads/
+*.db
+*.sqlite
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Any large media files used for testing
+*.jpeg
+*.jpg
+*.png
+*.mp4
+VISA_DATASET/

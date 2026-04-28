@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+opencv-python
+python-multipart
+numpy<2.0.0
+deepface==0.0.79
+tensorflow==2.15.0
+keras==2.15.0
+torch
+torchvision
+pillow
+pydantic
+pytest
+httpx
