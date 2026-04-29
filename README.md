@@ -1,13 +1,13 @@
 # TogetherAgain - Biometric Intelligence System
 
 ## 🎯 Overview
-TogetherAgain is an advanced full-stack biometric intelligence system designed to help identify and reunite missing individuals with their families. It utilizes multi-modal biometric matching, primarily focusing on facial recognition via Deep Learning, integrated into a scalable Web App.
+TogetherAgain is an advanced full-stack biometric intelligence system designed to help identify and reunite missing individuals with their families. It utilizes **multi-modal biometric matching (Hybrid Fusion)**, combining advanced facial recognition via DeepFace and **Iris pattern recognition** via customized extraction networks, integrated into a scalable Web App.
 
 ## 🧱 Architecture
 The project is built with a microservices-inspired architecture:
 1. **Frontend**: React (Vite) + Tailwind CSS + React Router
 2. **Backend**: Node.js + Express + MongoDB (Mongoose)
-3. **AI Service**: Python + FastAPI + DeepFace (Cosine Similarity Matching)
+3. **AI Service**: Python + FastAPI + DeepFace + ResNet-based Iris Extraction (Hybrid Multimodal Matching)
 
 ## 📁 Project Structure
 ```
@@ -23,7 +23,7 @@ projectantigravity/
 │   │   ├── pages/      # Route pages (Dashboard, ReportMissing, SearchMatch)
 │   │   └── context/    # React Context (Auth)
 └── ai_service/         # Python FastAPI Service (Port 8000)
-    └── main.py         # AI Endpoints (FaceNet matching, Cosine Similarity)
+    └── main.py         # AI Endpoints (FaceNet matching, Iris scoring, Cosine Similarity)
 ```
 
 ## 🚀 Setup Instructions
@@ -65,7 +65,9 @@ npm run dev
 
 ## 🧠 AI Features Implemented
 - **Facial Embeddings Extraction**: Uploaded images are passed to the AI service where DeepFace extracts high-dimensional facial embeddings using FaceNet.
-- **Biometric Matching Search**: Searches compare the target embedding against the MongoDB database of embeddings using cosine similarity to rank top matches.
+- **Iris Recognition Extraction**: Extracts distinct structural features from eye/iris images to create secondary biometric vectors for enhanced verification.
+- **Hybrid Multimodal Fusion**: Employs a weighted Score-Level and Feature-Level fusion strategy (60% Face, 40% Iris) to significantly reduce false positive rates and boost matching accuracy.
+- **Biometric Matching Search**: Searches compare the target hybrid embedding against the MongoDB database of embeddings using cosine similarity to rank top matches.
 
 ## 🔒 Security
 - JWT-based authentication
@@ -74,5 +76,5 @@ npm run dev
 
 ## 📝 Demo Flow
 1. Register a new user at `http://localhost:5173/register`
-2. Go to **Report Missing** and upload an image and details. The backend saves the image, calls the AI Service to extract embeddings, and saves the matrix string to MongoDB.
-3. Go to **Search Matches** and upload a different image of the same person. The system will process it and return a ranked percentage score of confidence.
+2. Go to **Report Missing** and upload an image and details. The backend saves the image, calls the AI Service to extract both facial and iris embeddings, and saves the matrix string to MongoDB.
+3. Go to **Search Matches** and upload a different image of the same person. The system will process it and return a ranked percentage score of confidence using our hybrid fusion mechanism.
