@@ -64,8 +64,8 @@ npm run dev
 *(Frontend runs on `http://localhost:5173`)*
 
 ## 🧠 AI Features Implemented
-- **Facial Embeddings Extraction**: Uploaded images are passed to the AI service where DeepFace extracts high-dimensional facial embeddings using FaceNet.
-- **Iris Recognition Extraction**: Extracts distinct structural features from eye/iris images to create secondary biometric vectors for enhanced verification.
+- **Facial Embeddings Extraction**: Uploaded images are passed to the AI service where DeepFace extracts high-dimensional facial embeddings using the highly accurate **ArcFace (ResNet-101)** model, with enforced detection and alignment.
+- **Iris Recognition Extraction (Dual-Pipeline)**: Uses a Tier 1/Tier 2 strategy. The primary pipeline attempts strict mathematical segmentation via **Daugman's Algorithm** (generating a 256-bit IrisCode). If the image is blurry, it automatically falls back to a generalized **DenseNet-121 CNN** feature extractor.
 - **Hybrid Multimodal Fusion**: Employs a weighted Score-Level and Feature-Level fusion strategy (60% Face, 40% Iris) to significantly reduce false positive rates and boost matching accuracy.
 - **Biometric Matching Search**: Searches compare the target hybrid embedding against the MongoDB database of embeddings using cosine similarity to rank top matches.
 
